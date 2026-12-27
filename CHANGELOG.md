@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `rustls-webpki`, `webpki-roots`, `webpki-root-certs`, `quinn-proto`,
   `quinn-udp`, `tokio`, `url`, `serde_json`, `pulldown-cmark`, `rustix`,
   `ctutils` and `event-listener` to patched releases.
+- **Documentation site:** updated Astro and its transitive packages past their
+  open advisories.
 
 ## [0.25.0] - 2026-09-13
 
