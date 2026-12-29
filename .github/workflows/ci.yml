@@ -94,7 +94,7 @@ jobs:
           key: hack
       - name: Install protoc
         run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@v2.91.8
         with:
           tool: cargo-hack
       - run: cargo hack check --each-feature --workspace
@@ -154,7 +154,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: coverage
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@v2.91.8
         with:
           tool: cargo-llvm-cov
       - name: Install protoc
@@ -203,6 +203,24 @@ jobs:
       - name: Install protoc
         run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
       - run: cargo doc --workspace --features full --no-deps --document-private-items
+
+  # ── Documentation site ────────────────────────────────────────────
+  site:
+    name: Documentation site
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
 
   # ── Dependency audit ──────────────────────────────────────────────
   deny:
@@ -270,7 +288,7 @@ jobs:
   ci-pass:
     name: CI passed
     if: always()
-    needs: [fmt, check, hack, clippy, test, coverage, examples, docs, deny]
+    needs: [fmt, check, hack, clippy, test, coverage, examples, docs, site, deny]
     runs-on: ubuntu-latest
     steps:
       - name: Verify all jobs succeeded
@@ -284,6 +302,7 @@ jobs:
             "${{ needs.coverage.result }}" \
             "${{ needs.examples.result }}" \
             "${{ needs.docs.result }}" \
+            "${{ needs.site.result }}" \
             "${{ needs.deny.result }}" \
           )
           for r in "${results[@]}"; do

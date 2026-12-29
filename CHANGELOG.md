@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.26.0] - 2026-12-29
+
+### Changed
+
+- `rusqlite` 0.41, and `opentelemetry`, `opentelemetry_sdk` and
+  `opentelemetry-otlp` 0.33 with `tracing-opentelemetry` 0.34.
+- The `nats` feature no longer enables `async-nats/nkeys`, which pulls in
+  `curve25519-dalek` 4 (RUSTSEC-2026-0620, no compatible fix). Daimon itself
+  only connects by URL. A crate that passes its own store and signs in with
+  NKey or JWT credentials must enable `nkeys` on its own `async-nats`
+  dependency.
+
+### Fixed
+
+- **Dependency advisories:** updated `libsqlite3-sys`, `hickory-*`, `rustls`,
+  `rustls-webpki`, `webpki-roots`, `webpki-root-certs`, `quinn-proto`,
+  `quinn-udp`, `tokio`, `url`, `serde_json`, `pulldown-cmark`, `rustix`,
+  `ctutils` and `event-listener` to patched releases.
+- **Documentation site:** updated Astro and its transitive packages past their
+  open advisories.
+
 ## [0.25.0] - 2026-09-13
 
 ### Added

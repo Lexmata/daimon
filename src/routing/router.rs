@@ -821,7 +821,9 @@ mod tests {
             // Unlabeled Medium — must NOT be reachable from a grouped fail.
             .register_with_cost(
                 ModelTier::Medium,
-                StubModel { id: "medium-unlabeled" },
+                StubModel {
+                    id: "medium-unlabeled",
+                },
                 cost(2e-6, 2e-6),
             )
             .scorer(StaticScorer(0.1))
